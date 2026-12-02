@@ -1,9 +1,6 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poster & Detail Portfolio</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Poster &amp; Detail Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Unbounded:wght@600;800&display=swap">
 <style>
 /* Layout: dark gallery wall. Oversized poster-style wordmark on top, then four sections
@@ -50,7 +47,13 @@ h1 {
 }
 h1 .amp { color: var(--accent); }
 .who { margin: 0 0 10px; font: 700 clamp(1.5rem, 4vw, 2rem)/1.2 var(--body); }
-.lede { margin: 0 0 28px; max-width: 40ch; color: var(--muted); font-size: 1rem; }
+.lede { margin: 0 0 16px; max-width: 40ch; color: var(--muted); font-size: 1rem; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; font-size: .92rem; }
+.contact .label { font: 600 .68rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.contact a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.contact a:hover { border-bottom-color: var(--accent); }
+.copy { background: var(--surface); color: var(--fg); border: 1px solid var(--line); padding: 4px 12px; font: 500 .8rem/1.5 var(--body); cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
 .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .index a {
   display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
@@ -77,8 +80,10 @@ figure { margin: 0; min-width: 0; }
 figcaption { margin-top: 10px; font-size: .85rem; line-height: 1.5; color: var(--muted); }
 figcaption strong { display: block; color: var(--fg); font-weight: 500; }
 
-.masonry { column-count: 3; column-gap: 20px; }
-.masonry figure { break-inside: avoid; margin-bottom: 28px; }
+.masonry { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; }
+.masonry figure { width: calc((100% - 40px) / 3); }
+.masonry .piece { aspect-ratio: 5 / 7; overflow: hidden; }
+.masonry .piece img { height: 100%; object-fit: cover; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: start; }
 .grid-3 + .grid-2 { margin-top: 36px; }
@@ -107,12 +112,13 @@ footer { padding-block: 32px 56px; border-top: 1px solid var(--line); color: var
 }
 
 @media (max-width: 900px) {
-  .masonry { column-count: 2; }
+  .masonry figure { width: calc((100% - 20px) / 2); }
   .hero-grid { grid-template-columns: 1fr; }
   .lede { max-width: 40ch; }
 }
 @media (max-width: 640px) {
   .masonry { column-gap: 12px; }
+  .masonry figure { width: calc((100% - 12px) / 2); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .grid-3 figure:first-child { grid-column: 1 / -1; }
   .grid-2 { grid-template-columns: 1fr; }
@@ -122,13 +128,6 @@ footer { padding-block: 32px 56px; border-top: 1px solid var(--line); color: var
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 
-<style>
-[hidden] { display: none !important; }
-body { margin: 0; }
-img { max-width: 100%; }
-</style>
-</head>
-<body>
 <header class="hero wrap">
   <div class="hero-grid">
     <div>
@@ -138,6 +137,7 @@ img { max-width: 100%; }
     <div>
       <p class="who">박은주</p>
       <p class="lede">포스터, 일러스트, 매장 홍보물, 상세페이지 등 다양한 디자인 경험이 있습니다.</p>
+      <p class="contact"><span class="label">Contact</span><a id="mail" href="mailto:eunju9572@gmail.com">eunju9572@gmail.com</a><button type="button" class="copy" id="copy">복사</button></p>
       <ul class="index">
         <li><a href="#detail"><span>Detail Page</span><span class="n">5</span></a></li>
         <li><a href="#lotte"><span>Lotte FITIN</span><span class="n">10</span></a></li>
@@ -364,7 +364,32 @@ img { max-width: 100%; }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !lb.hidden) close();
   });
+  var copyBtn = document.getElementById('copy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var mail = 'eunju9572@gmail.com';
+      function done(msg) {
+        copyBtn.textContent = msg;
+        setTimeout(function () { copyBtn.textContent = '복사'; }, 1600);
+      }
+      function fallback() {
+        try {
+          var r = document.createRange();
+          r.selectNodeContents(document.getElementById('mail'));
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+        } catch (e) {}
+        done('선택됨');
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mail).then(function () { done('복사됨'); }, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  }
 })();
 </script>
-</body>
-</html>
+
+</body></html>
